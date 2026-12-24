@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" class="scroll-smooth">
+<html lang="it" class="motion-safe:scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,14 +8,31 @@
       href="./resources/img/p.png"
       type="image/x-icon"
     />
-    <title>Portfolio</title>
+    <title>Marcello Croci | Sviluppatore web e pixel artist</title>
+    <meta
+      name="description"
+      content="Portfolio di Marcello Croci: siti e applicazioni web, pixel art per giochi e media digitali."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:url" content="https://marcellocroci.github.io/Portfolio/" />
+    <meta property="og:title" content="Marcello Croci | Sviluppatore web e pixel artist" />
+    <meta
+      property="og:description"
+      content="Siti e applicazioni web, pixel art per giochi e media digitali."
+    />
+    <meta
+      property="og:image"
+      content="https://marcellocroci.github.io/Portfolio/resources/img/card.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <script
       src="https://kit.fontawesome.com/aba456c418.js"
       crossorigin="anonymous"
     ></script>
+    <!-- Generato da Tailwind: vedi README -->
+    <link rel="stylesheet" href="tailwind.css" />
     <link rel="stylesheet" href="style.css" />
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
   </head>
   <body class="text-white font-mono">
     <!-- navbar -->
@@ -31,49 +48,63 @@
 
         <span class="text-xl">Portfolio</span>
       </div>
-      <nav class="hidden md:flex space-x-6 text-neutral-400">
-        <div class="space-x-1">
-          <a href="#home" class="hover:text-white"
-            ><img
-              class="w-11 h-11 mx-auto inline p-3"
-              src="./resources/img/home.png"
-              alt=""
-            />Home</a
-          >
-          <a href="#webApp" class="hover:text-white"
-            ><img
-              class="w-11 h-11 mx-auto inline p-3"
-              src="./resources/img/programming.png"
-              alt=""
-            />Web App</a
-          >
-          <a href="#pixelArt" class="hover:text-white"
-            ><img
-              class="w-11 h-11 mx-auto inline p-3"
-              src="./resources/img/image.png"
-              alt=""
-            />Pixel Art</a
-          >
-          <a href="#chiSono" class="hover:text-white"
-            ><img
-              class="w-10 h-10 mx-auto inline p-3"
-              src="./resources/img/user.png"
-              alt=""
-            />Chi Sono</a
-          >
-          <a href="#contatti" class="hover:text-white"
-            ><img
-              class="w-11 h-11 mx-auto inline p-3"
-              src="./resources/img/email.png"
-              alt=""
-            />Contatti</a
-          >
-        </div>
+      <button
+        id="menuToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu"
+        class="lg:hidden px-4 h-11 border border-white uppercase active:scale-[0.97] transition"
+      >
+        Menu
+      </button>
+      <nav
+        id="menu"
+        aria-label="Principale"
+        class="hidden lg:flex flex-col lg:flex-row lg:items-center absolute lg:static top-full inset-x-0 px-8 md:px-[14%] lg:px-0 py-4 lg:py-0 bg-black lg:bg-transparent border-b border-neutral-700 lg:border-0 lg:space-x-1 text-neutral-400"
+      >
+        <a href="#home" class="flex items-center lg:inline-block hover:text-white"
+          ><img
+            class="w-11 h-11 inline p-3"
+            src="./resources/img/home.png"
+            alt=""
+          />Home</a
+        >
+        <a href="#webApp" class="flex items-center lg:inline-block hover:text-white"
+          ><img
+            class="w-11 h-11 inline p-3"
+            src="./resources/img/programming.png"
+            alt=""
+          />Web App</a
+        >
+        <a href="#pixelArt" class="flex items-center lg:inline-block hover:text-white"
+          ><img
+            class="w-11 h-11 inline p-3"
+            src="./resources/img/image.png"
+            alt=""
+          />Pixel Art</a
+        >
+        <a href="#chiSono" class="flex items-center lg:inline-block hover:text-white"
+          ><img
+            class="w-10 h-10 mx-0.5 inline p-3"
+            src="./resources/img/user.png"
+            alt=""
+          />Chi Sono</a
+        >
+        <a href="#contatti" class="flex items-center lg:inline-block hover:text-white"
+          ><img
+            class="w-11 h-11 inline p-3"
+            src="./resources/img/email.png"
+            alt=""
+          />Contatti</a
+        >
       </nav>
     </header>
 
     <!-- hero -->
-    <main id="home" class="grid grid-cols-1 lg:grid-cols-2 items-center py-24 md:py-48 mx-auto px-8 md:px-[14%]"
+    <main>
+    <section
+      id="home"
+      class="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 py-24 md:py-48 mx-auto px-8 md:px-[14%]"
     >
       <!-- Left Text Section -->
       <div>
@@ -82,19 +113,19 @@
         </p>
         <h1 class="text-7xl uppercase font-extrabold">Marcello<br />Croci</h1>
         <p class="mt-6 text-lg/6 text-neutral-300 max-w-md">
-          Creazione di esperienze digitali con codice pulito e visione
-          artistica. Specializzato in applicazioni web e pixel art.
+          Progetto e sviluppo siti e applicazioni web. Disegno pixel art:
+          ambienti, oggetti, icone e loghi.
         </p>
-        <div class="mt-10 flex space-x-4">
+        <div class="mt-10 flex flex-wrap gap-4">
           <a
             href="#webApp"
-            class="px-8 py-3 bg-white text-black uppercase hover:bg-neutral-200 transition"
+            class="px-6 sm:px-8 py-3 active:scale-[0.97] bg-white text-black uppercase hover:bg-neutral-200 transition"
           >
             Progetti Web
           </a>
           <a
             href="#pixelArt"
-            class="px-8 py-3 border border-white uppercase hover:bg-neutral-100/20 transition"
+            class="px-6 sm:px-8 py-3 active:scale-[0.97] border border-white uppercase hover:bg-neutral-100/20 transition"
           >
             Pixel Art
           </a>
@@ -105,122 +136,192 @@
       <div class="flex justify-center md:justify-end">
         <img
           class="w-[300px] lg:w-[400px]"
-          src="https://i.ibb.co/hpFvTWL/dino.png"
-          alt="Dino Pixel Art"
+          src="./resources/img/dino.png"
+          width="390"
+          height="390"
+          alt="Dinosauro in pixel art"
         />
       </div>
-    </main>
+    </section>
 
     <!-- web app -->
     <div class="mx-auto px-8 py-24 bg-black/50 md:px-[14%]" id="webApp">
       <!-- Section Title -->
       <h2 class="text-4xl font-bold text-center mb-4">APPLICAZIONI WEB</h2>
       <p class="text-center text-lg text-neutral-400 mb-10">
-        Applicazioni web moderne e responsive costruite con le tecnologie più
-        recenti.
+        Quattro progetti personali e scolastici, con demo e codice.
       </p>
 
       <!-- Projects Grid -->
       <div class="grid gap-6 lg:grid-cols-2">
-        <!-- Project Card -->
-        <div
-          class="relative group cursor-pointer border border-white-500 overflow-hidden"
+        <button
+          type="button"
+          class="group block w-full text-left border border-white bg-black"
           data-project="phelsuma"
         >
-          <img
-            src="https://i.ibb.co/8DTfsycB/phelsuma-vibes.png"
-            alt="Phelsuma Vibes"
-            class="aspect-video object-cover object-top-left group-hover:scale-125 transition-transform"
-          />
+          <span class="block overflow-hidden border-b border-white">
+            <img
+              src="./resources/img/progetti/phelsuma-vibes.webp"
+              alt=""
+              width="1280"
+              height="720"
+              loading="lazy"
+              class="w-full aspect-video object-cover object-left-top group-hover:scale-125 motion-reduce:group-hover:scale-100 transition-transform"
+            />
+          </span>
+          <span class="block p-4">
+            <span class="flex flex-wrap items-baseline justify-between gap-x-4">
+              <span class="text-xl font-bold">Phelsuma Vibes</span>
+              <span class="text-sm text-neutral-300">Progetto personale</span>
+            </span>
+            <span class="mt-1 block text-sm text-neutral-400">HTML, CSS, JavaScript</span>
+            <span class="mt-3 block underline underline-offset-4">Apri scheda</span>
+          </span>
+        </button>
 
-        </div>
-
-        <div
-          class="relative group cursor-pointer border border-white-500 overflow-hidden"
+        <button
+          type="button"
+          class="group block w-full text-left border border-white bg-black"
           data-project="pack2go"
         >
-          <img
-            src="https://i.ibb.co/5WJ8sqkR/pack2go.png"
-            alt="Pack2Go"
-            class="aspect-video object-cover object-top-left group-hover:scale-125 transition-transform"
-          />
+          <span class="block overflow-hidden border-b border-white">
+            <img
+              src="./resources/img/progetti/pack2go.webp"
+              alt=""
+              width="1280"
+              height="720"
+              loading="lazy"
+              class="w-full aspect-video object-cover object-left-top group-hover:scale-125 motion-reduce:group-hover:scale-100 transition-transform"
+            />
+          </span>
+          <span class="block p-4">
+            <span class="flex flex-wrap items-baseline justify-between gap-x-4">
+              <span class="text-xl font-bold">Pack2Go</span>
+              <span class="text-sm text-neutral-300">Progetto scolastico</span>
+            </span>
+            <span class="mt-1 block text-sm text-neutral-400">HTML, Tailwind CSS, JavaScript, Node.js</span>
+            <span class="mt-3 block underline underline-offset-4">Apri scheda</span>
+          </span>
+        </button>
 
-        </div>
-
-        <div
-          class="relative group cursor-pointer border border-white-500 overflow-hidden"
+        <button
+          type="button"
+          class="group block w-full text-left border border-white bg-black"
           data-project="bibliosauro"
         >
-          <img
-            src="https://i.ibb.co/BHh7WJKv/bibliosauro.png"
-            alt="Bibliosauro"
-            class="aspect-video object-cover object-top-left group-hover:scale-125 transition-transform"
-          />
+          <span class="block overflow-hidden border-b border-white">
+            <img
+              src="./resources/img/progetti/bibliosauro.webp"
+              alt=""
+              width="1280"
+              height="720"
+              loading="lazy"
+              class="w-full aspect-video object-cover object-left-top group-hover:scale-125 motion-reduce:group-hover:scale-100 transition-transform"
+            />
+          </span>
+          <span class="block p-4">
+            <span class="flex flex-wrap items-baseline justify-between gap-x-4">
+              <span class="text-xl font-bold">Bibliosauro</span>
+              <span class="text-sm text-neutral-300">Progetto scolastico</span>
+            </span>
+            <span class="mt-1 block text-sm text-neutral-400">HTML, CSS, JavaScript, Node.js</span>
+            <span class="mt-3 block underline underline-offset-4">Apri scheda</span>
+          </span>
+        </button>
 
-        </div>
-
-        <div
-          class="relative group cursor-pointer border border-white-500 overflow-hidden"
+        <button
+          type="button"
+          class="group block w-full text-left border border-white bg-black"
           data-project="pixel"
         >
-          <img
-            src="https://i.ibb.co/DPdFzhYq/Progetto-senza-titolo.png"
-            alt="PixelCraft"
-            class="aspect-video object-cover object-top-left group-hover:scale-125 transition-transform"
-          />
-
-        </div>
+          <span class="block overflow-hidden border-b border-white">
+            <img
+              src="./resources/img/progetti/pixelcraft.webp"
+              alt=""
+              width="1280"
+              height="720"
+              loading="lazy"
+              class="w-full aspect-video object-cover object-left-top group-hover:scale-125 motion-reduce:group-hover:scale-100 transition-transform"
+            />
+          </span>
+          <span class="block p-4">
+            <span class="flex flex-wrap items-baseline justify-between gap-x-4">
+              <span class="text-xl font-bold">PixelCraft</span>
+              <span class="text-sm text-neutral-300">Progetto personale</span>
+            </span>
+            <span class="mt-1 block text-sm text-neutral-400">HTML, CSS, JavaScript</span>
+            <span class="mt-3 block underline underline-offset-4">Apri scheda</span>
+          </span>
+        </button>
       </div>
     </div>
 
-    <!-- Modal Background -->
-    <div
+    <!-- Scheda progetto -->
+    <dialog
       id="modal"
-      class="fixed inset-0 bg-black/70 hidden items-center justify-center z-10 p-2"
+      aria-labelledby="modalTitle"
+      class="bg-black text-white border border-white p-2 max-w-lg w-[calc(100%-1rem)]"
     >
-      <div
-        class="bg-black border border-white p-2 overflow-hidden max-w-lg w-full"
-      >
-        <div class="relative">
-          <button
-            id="modalClose"
-            class="absolute top-2 right-2 text-white hover:text-white border border-white bg-black w-8 h-8"
+      <div class="relative">
+        <button
+          id="modalClose"
+          type="button"
+          data-close
+          aria-label="Chiudi"
+          class="absolute top-2 right-2 border border-white bg-black w-11 h-11 active:scale-[0.97] transition"
+        >
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <img id="modalImg" alt="" class="w-full aspect-video object-cover" />
+      </div>
+      <div class="p-4 sm:p-6">
+        <h3 id="modalTitle" class="text-2xl font-bold mb-2"></h3>
+        <p
+          id="modalDesc"
+          class="text-neutral-300 mb-4 text-sm leading-relaxed"
+        ></p>
+        <div id="modalTags" class="flex flex-wrap gap-2 mb-4"></div>
+        <p id="modalNote" class="text-sm text-neutral-300 mb-4" hidden></p>
+        <div class="flex flex-wrap gap-4">
+          <a
+            id="modalView"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="px-6 sm:px-8 py-3 bg-white text-black uppercase hover:bg-neutral-200 active:scale-[0.97] transition"
+            >Visita</a
           >
-            <i class="fa-solid fa-xmark mx-auto pt-[4px]"></i>
-          </button>
-          <img
-            id="modalImg"
-            src=""
-            alt=""
-            class="w-full aspect-video object-cover"
-          />
-        </div>
-        <div class="p-6">
-          <h3 id="modalTitle" class="text-2xl font-bold mb-2"></h3>
-          <p
-            id="modalDesc"
-            class="text-neutral-300 mb-4 text-sm leading-relaxed"
-          ></p>
-          <div id="modalTags" class="flex flex-wrap gap-2 mb-4"></div>
-          <div class="flex gap-4">
-            <a
-              id="modalView"
-              href="#"
-              target="_blank"
-              class="px-8 py-3 bg-white text-black uppercase hover:bg-neutral-200 transition"
-              >Visita</a
-            >
-            <a
-              id="modalCode"
-              href="#"
-              target="_blank"
-              class="px-8 py-3 border border-white uppercase hover:bg-neutral-100/20 transition"
-              >Codice</a
-            >
-          </div>
+          <a
+            id="modalCode"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="px-6 sm:px-8 py-3 border border-white uppercase hover:bg-neutral-100/20 active:scale-[0.97] transition"
+            >Codice</a
+          >
         </div>
       </div>
-    </div>
+    </dialog>
+
+    <!-- Pixel art ingrandita -->
+    <dialog
+      id="lightbox"
+      aria-labelledby="lightboxTitle"
+      class="bg-black text-white border border-white p-2 w-fit max-w-[calc(100%-1rem)]"
+    >
+      <div class="flex items-center justify-between gap-4 pb-2 pl-2">
+        <h3 id="lightboxTitle" class="font-bold"></h3>
+        <button
+          type="button"
+          data-close
+          aria-label="Chiudi"
+          class="border border-white w-11 h-11 active:scale-[0.97] transition"
+        >
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <img id="lightboxImg" alt="" class="max-h-[75vh] w-auto mx-auto" />
+    </dialog>
 
     <!-- pixel art -->
     <div class="mx-auto py-24 px-8 bg-black/50 md:px-[14%]" id="pixelArt">
@@ -236,73 +337,89 @@
         </p>
       </header>
 
-      <!-- Grid cards -->
-      <div id="gallery" class="grid grid-cols-7 grid-rows-3 gap-2 md:gap-6">
-        <!-- Card 1: grande orizzontale (spans 2x2) -->
-        <div
+      <!-- Galleria: 2 colonne su telefono, mosaico da tablet in su -->
+      <div id="gallery" class="grid grid-cols-2 md:grid-cols-7 md:grid-rows-3 gap-3 md:gap-6">
+        <button
+          type="button"
           data-title="Murales Drago"
-          class="relative col-span-3 row-span-3 border border-white-500 overflow-hidden group"
+          aria-label="Ingrandisci Murales Drago"
+          class="col-span-2 md:col-span-3 md:row-span-3 block border border-white overflow-hidden cursor-zoom-in"
         >
           <img
-            src="https://i.ibb.co/wN4b2hnz/drago-streatart.png"
-            alt="Murales Drago"
-            class="w-full h-full object-cover transition-transform"
+            src="./resources/img/pixel-art/murales-drago.png"
+            alt=""
+            width="900"
+            height="1180"
+            loading="lazy"
+            class="w-full h-full object-cover"
           />
-        </div>
-
-        <!-- Card 2: alto verticale (spans 1x2) -->
-        <div
+        </button>
+        <button
+          type="button"
           data-title="Trueno"
-          class="relative col-span-2 row-span-1 border border-white-500 overflow-hidden group"
+          aria-label="Ingrandisci Trueno"
+          class="md:col-span-2 block border border-white overflow-hidden cursor-zoom-in"
         >
           <img
-            src="https://i.ibb.co/Swv2v7Ky/trueno.png"
-            alt="Trueno"
-            class="w-full h-full object-cover transition-transform"
+            src="./resources/img/pixel-art/trueno.png"
+            alt=""
+            width="910"
+            height="550"
+            loading="lazy"
+            class="w-full h-full object-cover"
           />
-        </div>
-
-        <!-- Card 3: quadrata piccola -->
-        <div
-          data-title="Amuleto"
-          class="relative col-span-2 row-span-2 border border-white-500 overflow-hidden group"
-        >
-          <img
-            src="https://i.ibb.co/21sM7k49/Amuleto-Ma-Meglio-risfumato.png"
-            alt="Amuleto"
-            class="w-full h-full object-cover transition-transform"
-          />
-        </div>
-
-        <!-- Card 4: quadrata piccola -->
-        <div
+        </button>
+        <button
+          type="button"
           data-title="Icone"
-          class="relative col-span-2 row-span-1 border border-white-500 overflow-hidden group"
+          aria-label="Ingrandisci Icone"
+          class="md:col-span-2 md:col-start-4 md:row-start-2 block border border-white overflow-hidden cursor-zoom-in"
         >
           <img
-            src="https://i.ibb.co/VWMqYw46/twich-icons.png"
-            alt="Icone"
-            class="w-full h-full object-cover transition-transform"
+            src="./resources/img/pixel-art/icone.png"
+            alt=""
+            width="1680"
+            height="960"
+            loading="lazy"
+            class="w-full h-full object-cover"
           />
-        </div>
-
-        <!-- Card 5: quadrata piccola -->
-        <div
+        </button>
+        <button
+          type="button"
+          data-title="Amuleto"
+          aria-label="Ingrandisci Amuleto"
+          class="col-span-2 md:col-start-6 md:row-start-1 md:row-span-2 block border border-white overflow-hidden cursor-zoom-in"
+        >
+          <img
+            src="./resources/img/pixel-art/amuleto.png"
+            alt=""
+            width="2010"
+            height="2050"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </button>
+        <button
+          type="button"
           data-title="Bar Studios"
-          class="relative col-span-4 row-span-1 border border-white-500 overflow-hidden group"
+          aria-label="Ingrandisci Bar Studios"
+          class="col-span-2 md:col-span-4 block border border-white overflow-hidden cursor-zoom-in"
         >
           <img
-            src="https://i.ibb.co/fYSg533j/bar-studios.png"
-            alt="Bar Studios"
-            class="w-full h-full object-cover transition-transform"
+            src="./resources/img/pixel-art/bar-studios.png"
+            alt=""
+            width="2030"
+            height="600"
+            loading="lazy"
+            class="w-full h-full object-cover"
           />
-        </div>
+        </button>
       </div>
     </div>
 
     <!-- Chi Sono -->
     <div class="w-full px-8 py-24 md:px-[14%]" id="chiSono">
-      <h1 class="text-4xl font-bold text-center mb-12">CHI SONO</h1>
+      <h2 class="text-4xl font-bold text-center mb-12">CHI SONO</h2>
       <div
         class="flex flex-col md:flex-row md:justify-between md:items-start gap-16"
       >
@@ -311,11 +428,14 @@
           class="flex flex-col items-center md:items-start text-center md:text-left"
         >
           <img
-            src="https://i.ibb.co/qMQVQ0jf/Marcello.jpg"
+            src="./resources/img/marcello.webp"
+            width="520"
+            height="520"
+            loading="lazy"
             alt="Marcello Croci"
             class="w-60 h-60 object-cover border-2 border-neutral-500 p-1 bg-black/40"
           />
-          <h2 class="text-2xl font-bold mt-4">Marcello Croci</h2>
+          <h3 class="text-2xl font-bold mt-4">Marcello Croci</h3>
           <p class="text-sm mt-1">Web Developer & Pixel Artist</p>
           <p class="text-sm text-neutral-400">Podenzano, PC</p>
 
@@ -365,19 +485,19 @@
           <div>
             <h3 class="text-2xl font-bold mb-4">Le Mie Competenze</h3>
             <div class="grid md:grid-cols-3 gap-4">
-              <div class="border border-neutral-700 rounded-lg p-4">
+              <div class="border border-neutral-700 p-4">
                 <h4 class="font-bold text-lg mb-2">Sviluppo Web</h4>
                 <p class="text-sm text-neutral-300">
                   HTML, JavaScript, CSS, Tailwind CSS, Node.js, PHP
                 </p>
               </div>
-              <div class="border border-neutral-700 rounded-lg p-4">
+              <div class="border border-neutral-700 p-4">
                 <h4 class="font-bold text-lg mb-2">Pixel Art</h4>
                 <p class="text-sm text-neutral-300">
                   Ambienti, Oggetti, Icone, Loghi
                 </p>
               </div>
-              <div class="border border-neutral-700 rounded-lg p-4">
+              <div class="border border-neutral-700 p-4">
                 <h4 class="font-bold text-lg mb-2">Altre Competenze</h4>
                 <p class="text-sm text-neutral-300">Design UI/UX, Docker, Git, GitHub, PostgreSQL</p>
               </div>
@@ -389,19 +509,22 @@
 
     <!-- card -->
     <div class="pb-20 mx-auto px-8 md:px-[14%]">
-      <div class="transform-gpu perspective-1000">
+      <div>
         <img
           id="parallax-image"
-          class="rounded-lg max-w-sm md:max-w-2xl md:rounded-2xl mx-auto flex w-full transition-all duration-100 ease-out shadow-2xl hover:shadow-3xl transform-gpu will-change-transform"
-          src="https://i.ibb.co/jvQycx2T/card.png"
-          alt="ID Card"
+          class="rounded-lg max-w-sm md:max-w-2xl md:rounded-2xl mx-auto w-full shadow-2xl"
+          src="./resources/img/card.png"
+          width="1050"
+          height="600"
+          loading="lazy"
+          alt="Tessera di Marcello C.: Web Dev e Pixel Art, Podenzano PC. Questo badge permette al possessore di creare di tutto, ovunque, per sempre."
         />
       </div>
     </div>
 
     <!-- Contattami -->
     <div class="mx-auto px-8 pt-24 md:px-[14%]" id="contatti">
-      <h1 class="text-4xl font-bold text-center mb-12">CONTATTAMI</h1>
+      <h2 class="text-4xl font-bold text-center mb-12">CONTATTAMI</h2>
       <div class="relative pb-24 grid grid-cols-1 lg:grid-cols-2 gap-16 z-5">
         <!-- LEFT COLUMN: INFO -->
         <section class="space-y-8">
@@ -418,7 +541,11 @@
               <i class="fa-solid fa-envelope w-6 h-6 text-neutral-400 p-2"></i>
               <div>
                 <div class="font-semibold">Email</div>
-                <div class="text-neutral-300">marci.croci06@gmail.com</div>
+                <a
+                  href="mailto:marci.croci06@gmail.com"
+                  class="text-neutral-300 underline underline-offset-4 hover:text-white break-all"
+                  >marci.croci06@gmail.com</a
+                >
               </div>
             </li>
             <!-- Posizione -->
@@ -436,7 +563,11 @@
               <i class="fa-solid fa-phone w-6 h-6 text-neutral-400 p-2"></i>
               <div>
                 <div class="font-semibold">Telefono</div>
-                <div class="text-neutral-300">+39 3914595590</div>
+                <a
+                  href="tel:+393914595590"
+                  class="text-neutral-300 underline underline-offset-4 hover:text-white"
+                  >+39 391 459 5590</a
+                >
               </div>
             </li>
           </ul>
@@ -447,21 +578,22 @@
               <!-- GitHub -->
               <a
                 href="https://github.com/MarcelloCroci"
-                class="px-3 py-2 border border-neutral-600 bg-black/40 hover:border-white transition"
+                aria-label="GitHub"
+                rel="noopener"
+                class="grid place-items-center w-11 h-11 active:scale-[0.97] border border-neutral-600 bg-black/40 hover:border-white transition"
                 target="_blank"
               >
-                <i class="fa-brands fa-github" class="text-white h-6 w-6"></i>
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
               </a>
               <!-- LinkedIn -->
               <a
                 href="https://www.linkedin.com/in/marcello-croci/"
-                class="px-3 py-2 border border-neutral-600 bg-black/40 hover:border-white transition"
+                aria-label="LinkedIn"
+                rel="noopener"
+                class="grid place-items-center w-11 h-11 active:scale-[0.97] border border-neutral-600 bg-black/40 hover:border-white transition"
                 target="_blank"
               >
-                <i
-                  class="fa-brands fa-linkedin-in"
-                  class="text-white h-6 w-6"
-                ></i>
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -474,80 +606,85 @@
             <form id="contact-form" class="space-y-4">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-neutral-400 mb-1">Il tuo nome</label>
+                  <label for="name" class="block text-neutral-400 mb-1">Il tuo nome</label>
                   <input
-                    type="from_name"
+                    id="name"
+                    type="text"
                     name="name"
+                    autocomplete="name"
+                    required
                     placeholder="Nome Cognome"
-                    class="w-full bg-neutral-800/40 border border-neutral-600 placeholder-neutral-500 text-white p-3 focus:outline-none focus:bg-neutral-800/80"
+                    class="w-full bg-neutral-800/40 border border-neutral-600 placeholder-neutral-400 text-white p-3 focus:border-white focus:bg-neutral-800/80"
                   />
                 </div>
                 <div>
-                  <label class="block text-neutral-400 mb-1"
-                    >La tua email</label
-                  >
+                  <label for="email" class="block text-neutral-400 mb-1">La tua email</label>
                   <input
+                    id="email"
                     type="email"
                     name="reply_to"
+                    autocomplete="email"
+                    required
                     placeholder="email@example.com"
-                    class="w-full bg-neutral-800/40 border border-neutral-600 placeholder-neutral-500 text-white p-3 focus:outline-none focus:bg-neutral-800/80"
+                    class="w-full bg-neutral-800/40 border border-neutral-600 placeholder-neutral-400 text-white p-3 focus:border-white focus:bg-neutral-800/80"
                   />
                 </div>
               </div>
               <div>
-                <label class="block text-neutral-400 mb-1">Oggetto</label>
+                <label for="subject" class="block text-neutral-400 mb-1">Oggetto</label>
                 <input
+                  id="subject"
                   type="text"
                   name="subject"
+                  required
                   placeholder="Richiesta Progetto"
-                  class="w-full bg-neutral-800/40 border border-neutral-600 placeholder-neutral-500 text-white p-3 focus:outline-none focus:bg-neutral-800/80"
+                  class="w-full bg-neutral-800/40 border border-neutral-600 placeholder-neutral-400 text-white p-3 focus:border-white focus:bg-neutral-800/80"
                 />
               </div>
               <div>
-                <label class="block text-neutral-400 mb-1">Messaggio</label>
+                <label for="message" class="block text-neutral-400 mb-1">Messaggio</label>
                 <textarea
+                  id="message"
                   name="message"
+                  required
                   rows="5"
                   placeholder="Parlami del tuo progetto..."
-                  class="w-full bg-neutral-800/40 border border-neutral-600 placeholder-neutral-500 text-white p-3 focus:outline-none focus:bg-neutral-800/80 resize-none"
+                  class="w-full bg-neutral-800/40 border border-neutral-600 placeholder-neutral-400 text-white p-3 focus:border-white focus:bg-neutral-800/80 resize-none"
                 ></textarea>
               </div>
               <button
-                id="submit"
-                class="w-full mt-4 bg-white text-black uppercase py-3 font-medium hover:bg-neutral-200 transition"
+                type="submit"
+                class="w-full mt-4 bg-white text-black uppercase py-3 font-medium hover:bg-neutral-200 active:scale-[0.97] disabled:opacity-60 disabled:cursor-wait transition"
               >
                 Invia Messaggio
               </button>
+              <p id="formStatus" role="status" class="text-neutral-200"></p>
             </form>
           </div>
         </section>
       </div>
     </div>
 
-    <footer
-      class="grid grid-cols-1 md:grid-cols-3 gap-4 absolute mx-auto w-full bg-black my-auto h-[90px] text-neutral-400"
-    >
-      <div class="text-center max-w-sm mx-auto mt-[30px]">
-        <img
-          class="h-10 w-10 p-[10px] border border-white inline mt-[-5px]"
-          src="./resources/img/p.png"
-          alt="Logo"
-        />
+    </main>
 
+    <footer
+      class="flex flex-col lg:flex-row items-center justify-between gap-6 px-8 md:px-[14%] py-8 bg-black text-neutral-400 text-center"
+    >
+      <div class="flex items-center space-x-2">
+        <img
+          class="h-10 w-10 p-[10px] border border-white"
+          src="./resources/img/p.png"
+          alt=""
+        />
         <span class="text-xl">Portfolio</span>
       </div>
-      <div class="text-center mt-[30px] mx-auto">
-        <div class="space-x-4">
-          <a href="#webApp" class="hover:text-white">Web App</a>
-          <a href="#pixelArt" class="hover:text-white">Pixel Art</a>
-          <a href="#chiSono" class="hover:text-white">Chi Sono</a>
-          <a href="#contatti" class="hover:text-white">Contatti</a>
-        </div>
-      </div>
-
-      <div class="text-center max-w-md mt-[30px] mx-auto">
-        &copy; 2025 Marcello Croci. Tutti i diritti riservati.
-      </div>
+      <nav aria-label="Footer" class="flex flex-wrap justify-center gap-x-4">
+        <a href="#webApp" class="py-3 hover:text-white">Web App</a>
+        <a href="#pixelArt" class="py-3 hover:text-white">Pixel Art</a>
+        <a href="#chiSono" class="py-3 hover:text-white">Chi Sono</a>
+        <a href="#contatti" class="py-3 hover:text-white">Contatti</a>
+      </nav>
+      <p class="text-sm">&copy; 2026 Marcello Croci. Tutti i diritti riservati.</p>
     </footer>
 
     <!-- import emailjs -->
