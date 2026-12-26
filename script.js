@@ -22,12 +22,35 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+////////////////////////////////////////////////////////////////// LUCE DI SFONDO
+const glow = document.getElementById("glow");
+const canHover = window.matchMedia(
+  "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+);
+const light = { x: innerWidth * 0.5, y: innerHeight * 0.35 };
+let cursor = { ...light };
+let lightFrame = null;
+
+function moveLight() {
+  const dx = cursor.x - light.x;
+  const dy = cursor.y - light.y;
+  light.x += dx * 0.1;
+  light.y += dy * 0.1;
+  glow.style.transform = `translate(${light.x}px, ${light.y}px)`;
+  // si ferma quando ha raggiunto il cursore
+  lightFrame =
+    Math.abs(dx) + Math.abs(dy) > 0.5 ? requestAnimationFrame(moveLight) : null;
+}
+
+window.addEventListener("pointermove", (e) => {
+  if (!canHover.matches || e.pointerType === "touch") return;
+  cursor = { x: e.clientX, y: e.clientY };
+  lightFrame ??= requestAnimationFrame(moveLight);
+});
+
 ////////////////////////////////////////////////////////////////// PARALLAX CARD
 // Solo con il mouse: sul touch bloccherebbe lo scroll della pagina
 const card = document.getElementById("parallax-image");
-const canTilt = window.matchMedia(
-  "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
-);
 const MAX_ROTATION = 12;
 const REST = { rotateX: 0, rotateY: 0, x: 0, y: 0, scale: 1 };
 
@@ -53,7 +76,7 @@ function tiltTo(next) {
 
 // Ascolta il contenitore, che resta fermo mentre la card si inclina
 card.parentElement.addEventListener("mousemove", (e) => {
-  if (!canTilt.matches) return;
+  if (!canHover.matches) return;
   const rect = card.parentElement.getBoundingClientRect();
   const dx = e.clientX - (rect.left + rect.width / 2);
   const dy = e.clientY - (rect.top + rect.height / 2);

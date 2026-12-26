@@ -1,35 +1,50 @@
-
 body {
-  width: 100%;
-  height: 100%;
-  --color: rgba(114, 114, 114, 0.3);
+  position: relative;
   background-color: #020202;
-  background-image: linear-gradient(
-      0deg,
-      transparent 24%,
-      var(--color) 25%,
-      var(--color) 26%,
-      transparent 27%,
-      transparent 74%,
-      var(--color) 75%,
-      var(--color) 76%,
-      transparent 77%,
-      transparent
-    ),
-    linear-gradient(
-      90deg,
-      transparent 24%,
-      var(--color) 25%,
-      var(--color) 26%,
-      transparent 27%,
-      transparent 74%,
-      var(--color) 75%,
-      var(--color) 76%,
-      transparent 77%,
-      transparent
-    );
-  background-size: 55px 55px;
   color: whitesmoke;
+}
+
+/* Sfondo: piastrelle di vetro satinato sopra una luce che segue il cursore */
+body::before {
+  --cell: 36px; /* circa 0,95 cm */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  will-change: transform; /* livello a parte: non si ridisegna quando la luce si muove */
+  pointer-events: none;
+  background-image:
+    /* grana fine del vetro */
+    url("resources/img/grana.png"),
+    /* fughe */
+    linear-gradient(to right, rgb(255 255 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.09) 1px, transparent 1px),
+    /* riflesso */
+    linear-gradient(135deg, rgb(255 255 255 / 0.05), transparent 70%),
+    /* vetro scuro: attenua la luce ovunque tranne nelle fughe */
+    linear-gradient(to right, transparent 1px, rgb(0 0 0 / 0.28) 1px),
+    linear-gradient(to bottom, transparent 1px, rgb(0 0 0 / 0.28) 1px);
+  background-size: 180px 180px, var(--cell) var(--cell), var(--cell) var(--cell),
+    var(--cell) var(--cell), var(--cell) var(--cell), var(--cell) var(--cell);
+}
+
+#glow {
+  position: fixed;
+  top: -400px;
+  left: -400px;
+  z-index: -2;
+  will-change: transform;
+  width: 800px;
+  height: 800px;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 255 255 / 0.3),
+    rgb(255 255 255 / 0.12) 40%,
+    transparent
+  );
+  /* posizione di riposo, usata anche su touch */
+  transform: translate(50vw, 35vh);
 }
 
 @font-face {
